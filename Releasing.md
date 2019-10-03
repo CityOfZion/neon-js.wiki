@@ -1,19 +1,30 @@
-# Process
+# Releasing Latest
 We depend on Lerna and CircleCI for our deploy process.
-First, we utilize Lerna to update our version number by running `lerna version`.
 
-Then on push of the new tags, CircleCI is configured to run and publish automatically. If it fails, you can run the command locally in order to push the release.
+1. Merge `dev` into `master`. This step is manual. Resolve all merge conflicts. There should be minimal conflicts. If there is a risk, open a PR.
 
-# Latest
+2. Run `version` command.
+We rely on Lerna to version our packages. Run the appropriate version command (`yarn version:latest`).
+
+3. Push the new commit with tags onto master.
+CircleCI is configured to run and publish automatically. If it fails, you can run the command locally in order to push the release.
+
+The best case should look like this:
 ```
+git checkout dev
+git pull upstream dev
 git checkout master
+git pull upstream master
+git merge dev
 yarn version:latest
 git push --follow-tags
 ```
 
-# Next
+# Releasing Next
+For next, release directly off the `next` branch.
 ```
 git checkout next
+git pull upstream next
 yarn version:next
 git push --follow-tags
 ```
