@@ -9,6 +9,9 @@ We rely on Lerna to version our packages. Run the appropriate version command (`
 3. Push the new commit with tags onto master.
 CircleCI is configured to run and publish automatically. If it fails, you can run the command locally in order to publish the release.
 
+4. Reset dev to latest
+We fast-forward `dev` to master by doing a simple merge from master and pushing the new `dev` to upstream.
+
 The best case should look like this:
 ```
 git checkout dev
@@ -17,7 +20,10 @@ git checkout master
 git pull upstream master
 git merge dev
 yarn version:latest
-git push --follow-tags
+git push upstream master --follow-tags
+git checkout dev
+git merge master
+git push upstream dev
 ```
 
 # Releasing Next
