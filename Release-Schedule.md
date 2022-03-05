@@ -1,24 +1,15 @@
 ## Release
 
-neon-js revolves around a weekly minor release cycle with a quarterly major release. 
+As most features are stable, neon-js will be in maintenance and release irregularly. There is no schedule. Please reach out through discord/email/github issues if there is a release request.
 
 ### Major 
 
-Major releases are planned in advanced as they introduce breaking changes and large features that might involve a lot more work than a week. A major release will be introduced with each quarter, with each quarter starting on the 1st of that month and ending on the last day of the 3rd month. Thus, the quarters are as follows:
-
-1. 1st JAN to 31st MAR
-2. 1st APR to 30th JUN
-3. 1st JUL to 10th SEP
-4. 1st OCT to 31st DEC
-
-The exact timezone is not fixed but rather follows the maintainer's timezone. Currently, it is PST(California).
-
-The maintainer may choose to support the previous major release with bugfix patches but there are no plans for supporting previous major releases with feature upgrades.
+Major releases introduce breaking changes. This is usually done for large protocol changes.
 
 ### Minor
 
-Minor releases are done periodically to introduce new features developing on `dev` onto `master`. These are usually done on a weekly basis and are likely to occur on Mondays (PST). If there are no new features on `dev`, non-urgent bug fixes are released as a patch instead. It is possible that there is nothing new and no release will be done that week.
+Minor releases are done for new features or deprecation removal. If a feature has been marked deprecated in the previous major release, the maintainer may allow it to survive to the next major release for compatibility. However, the maintainer reserves the right to remove them with a minor release. This policy is done to allow large breaking changes to occur with code to bridge between the 2 major versions.
 
 ### Patch
 
-Patches are usually worked and merged directly into master, then released as soon as possible. There is no schedule for high priority fixes but there are occasions where bugs can be fixed but await release in `dev`. These include typings bugs (which can be overridden by `any`) or test bugs. These bugs will be fixed by the Monday release.
+Patches usually contain small fixes and should be fine to upgrade directly.
