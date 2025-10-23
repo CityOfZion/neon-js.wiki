@@ -24,7 +24,7 @@ git pull upstream dev
 git checkout master
 git pull upstream master
 git merge dev
-yarn version:latest
+npm run version:latest
 git push upstream master --follow-tags
 git checkout dev
 git merge master
